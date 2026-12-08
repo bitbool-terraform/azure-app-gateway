@@ -35,6 +35,7 @@ http_listeners = {
     port            = format("port_%s",lookup(lV,"port",lookup(lV,"protocol","Https") == "Http" ? 80 : 443 ))
     protocol        = lookup(lV,"protocol","Https")
     ssl_certificate_name = lookup(lV,"protocol","Https") == "Http" ? null : local.ssl_certificates[lK].name
+    firewall_policy_id = lookup(lV,"firewall_policy_id",null)
   }
 }
 
@@ -94,6 +95,7 @@ url_path_maps = {
           backend_address_pool_name = lookup(pathRuleV,"redirect_to",lookup(ruleV,"redirect_to",null)) != null ? null : lookup(pathRuleV,"backend_target",lookup(ruleV,"backend_target",null))
           backend_http_settings_name = lookup(pathRuleV,"redirect_to",lookup(ruleV,"redirect_to",null)) != null ? null : format("%s_%s",lookup(pathRuleV,"backend_target",lookup(ruleV,"backend_target",null)),lookup(pathRuleV,"http_settings",lookup(ruleV,"http_settings","main")))
           rewrite_rule_set_name = lookup(pathRuleV,"rewrite_rule_set_name",lookup(ruleV,"rewrite_rule_set_name",null))
+          firewall_policy_id = lookup(pathRuleV, "firewall_policy_id", null)
         }
       },
       lookup(ruleV,"use_letsencrypt",false) ? {
@@ -103,6 +105,7 @@ url_path_maps = {
           backend_address_pool_name = "letsencrypt"
           backend_http_settings_name =  local.letsencrypt_validator_http_settings_name
           rewrite_rule_set_name = null
+          firewall_policy_id = null
         }
       }: {}
     )

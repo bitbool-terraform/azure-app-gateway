@@ -86,6 +86,7 @@ resource "azurerm_application_gateway" "gateway" {
       protocol                       = http_listener.value.protocol
       host_names                     = http_listener.value.hostnames
       ssl_certificate_name           = http_listener.value.ssl_certificate_name
+      firewall_policy_id             = http_listener.value.firewall_policy_id
     }
   }
 
@@ -167,6 +168,7 @@ resource "azurerm_application_gateway" "gateway" {
                 backend_address_pool_name  = path_rule.value.backend_address_pool_name
                 backend_http_settings_name = path_rule.value.backend_http_settings_name
                 rewrite_rule_set_name      = lookup(path_rule.value,"rewrite_rule_set_name",null)
+                firewall_policy_id           = lookup(path_rule.value, "firewall_policy_id", null)
               }
           }
         }
