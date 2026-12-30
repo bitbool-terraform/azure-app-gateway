@@ -47,6 +47,16 @@ resource "azurerm_application_gateway" "gateway" {
     public_ip_address_id = azurerm_public_ip.gateway_pip.id
   }
 
+  dynamic "frontend_ip_configuration" {
+    for_each = lookup(lookup(var.app_gw,"private_frontend_ip",{}), "enabled", false) ? [1] : []
+
+    content {
+      name                          = lookup(var.app_gw.private_frontend_ip, "name", "private-ip")
+      subnet_id                     = var.app_gw.subnet_id
+      private_ip_address            = var.app_gw.private_frontend_ip.address
+      private_ip_address_allocation = "Static"
+    }
+  }
 
   dynamic "backend_address_pool" {
     for_each = merge(local.backend_address_pools,local.letsencrypt_backend_target)
