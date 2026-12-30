@@ -143,6 +143,8 @@ resource "azurerm_application_gateway" "gateway" {
           pick_host_name_from_backend_address = lookup(backend_http_settings.value,"pick_host_name_from_backend_address",lookup(backend_http_settings.value,"host_name",null) == null ? true : false)
           probe_name                          = backend_http_settings.key
           trusted_root_certificate_names      = lookup(backend_http_settings.value,"trusted_root_certificate_names",null)
+          affinity_cookie_name                = lookup(backend_http_settings.value,"affinity_cookie_name", lookup(var.app_gw,"global_affinity_cookie_name",null))
+          
       }
     }
 

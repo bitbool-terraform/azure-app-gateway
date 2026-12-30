@@ -6,6 +6,7 @@
 
 | Version    | Changes |
 | -------- | ------- |
+| v2.6.1  |  Fixed new default affinity cookie name anomaly. |
 | v2.6.0  |  Added private frontend IP capability. |
 | v2.5.0  |  Added waf hooks in listener/path levels. |
 | v2.4.0 |  Fixed alerting (external ag, dimensions reporting capability). |
